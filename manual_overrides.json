@@ -1,0 +1,414 @@
+{
+ "season": 2027,
+ "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); sv is used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
+ "sources": {
+  "pitcher_role_overrides.csv": "58ab253e6c50371d10713650a5b11df3d5a000d69eee58c564be8fdd2b3010a2",
+  "hitter_pt_overrides.csv": "4a87d781b7741c7be571d3b9597468f4ca6ae0a243134f45fa068a605197dfd7"
+ },
+ "pitchers": [
+  {
+   "player": "Felix Bautista",
+   "mlbam_id": 642585,
+   "ip_floor": 45,
+   "sv": 18,
+   "role": "saves",
+   "notes": "healthy return from Feb-2026 shoulder surgery (activated 2026-09-19); BAL closer role per Ben: 45 IP / 18 SV",
+   "health_note": "Returned 9/19/26 from Feb-2026 right-shoulder surgery (Tommy John 2023); stuff was down after the 2025 return (Stuff+ ~100 vs ~130) and BAL's closer role is unsettled (Helsley/Kittredge/R. Garcia). 45 IP / 18 SV is the healthy-closer case.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Carlos Rodon",
+   "mlbam_id": 607074,
+   "ip_floor": 145,
+   "sv": null,
+   "role": null,
+   "notes": "healthy for 2027 after injury-shortened 2026 (84 IP) following a full 2025 (~195 IP); Ben: 108 IP too low. History for this profile: mean 76 / median ~60 next-year IP, 30% reach 130 -- 145 is the healthy-case number",
+   "health_note": "Injury-shortened 2026 (84 IP) after a full 2025 (195 IP); age 34. Projection is the healthy case; history for this profile averages ~76 IP next year (30% reach 130).",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Garrett Crochet",
+   "mlbam_id": 676979,
+   "ip_floor": 164.3,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (205) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (30 IP) after a full 2025 (205 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Nick Pivetta",
+   "mlbam_id": 601713,
+   "ip_floor": 145.3,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (182) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (35 IP) after a full 2025 (182 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Clay Holmes",
+   "mlbam_id": 605280,
+   "ip_floor": 132.5,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (166) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (101 IP) after a full 2025 (166 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Dean Kremer",
+   "mlbam_id": 665152,
+   "ip_floor": 137.3,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (172) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (90 IP) after a full 2025 (172 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Brayan Bello",
+   "mlbam_id": 678394,
+   "ip_floor": 133.3,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (167) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (116 IP) after a full 2025 (167 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Cody Ponce",
+   "mlbam_id": 664074,
+   "ip_floor": 120,
+   "sv": null,
+   "role": null,
+   "notes": "2027 rotation role and 120-plus IP expectation from MLB/Blue Jays, 2026-10-22: https://www.mlb.com/bluejays/news/blue-jays-2026-offseason-agenda-injury-returns",
+   "health_note": "Toronto says Ponce will be fully healthy after his 2026 ACL sprain and lists him in the current 2027 rotation. The club would welcome 120-plus innings after he missed nearly all of 2026.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Zac Gallen",
+   "mlbam_id": 668678,
+   "ip_floor": 153.6,
+   "sv": null,
+   "role": null,
+   "notes": "80% of 2025 IP (192) per Ben: healthy after short 2026",
+   "health_note": "Short 2026 (105 IP) after a full 2025 (192 IP). Projection = 80% of 2025 IP, i.e. the healthy case; history for this profile averages ~76 IP next year (30% reach 130), so carries injury risk.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Justin Hagenman",
+   "mlbam_id": 663795,
+   "ip_floor": 40,
+   "sv": null,
+   "role": null,
+   "notes": "Ben 2026-11-25: placeholder reduced 60 -> 40 IP (swingman; engine 22.0 IP after the NYM team budget). Was: PLACEHOLDER - revisit: engine alone projected 141 IP (ATC 22 / Steamer 16 / ZiPS 84); 8 IP in 2026, 24 in 2025. 60 = swingman guess, set by Ben 2026-09-30",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Adrian Morejon",
+   "mlbam_id": 670970,
+   "ip_floor": 65,
+   "sv": null,
+   "role": null,
+   "notes": "Ben 2026-11-23: free agent who wants to relieve with his new team (FanGraphs Mining the News card #60); 65 IP relief line, SV blank until he signs. Replaces the 2026-10-30 rotation call (120 IP).",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Grant Taylor",
+   "mlbam_id": 691799,
+   "ip_floor": 125,
+   "sv": 0,
+   "role": null,
+   "notes": "Ben 2026-11-10: White Sox GM Getz said Taylor moves into the rotation in 2027 (Rotowire 2026-11-10), so the closer-committee saves floor no longer applies. 125 IP is a first-year-converter workload (84 IP across levels in 2026, ramping). K set at ~10.0 K/9 (his blended reliever rate is ~11.0, trimmed for starter usage); W at the reliever W/IP rate scaled to 125 IP. ERA/WHIP stay reliever-grade, so this flatters him.",
+   "health_note": null,
+   "k": 139,
+   "w": 7.5
+  },
+  {
+   "player": "Drew Anderson",
+   "mlbam_id": 623454,
+   "ip_floor": 125,
+   "sv": null,
+   "role": null,
+   "notes": "Ben: SP-level innings. 171.2 IP in KBO 2025 (not in engine DB until overseas_seasons.csv) then 108 IP in 2026; the engine now gives 124.9 and the swingman haircut would cut it to 106, so set 125 directly.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Robby Snelling",
+   "mlbam_id": 702281,
+   "ip_floor": 55,
+   "sv": null,
+   "role": null,
+   "notes": "Ben 2026-11-25: ~55 IP healthy-return target (internal brace, 2026-09-29 timeline: May/June return with a buildup); replaces the engine fallback line x the 0.6 availability cut, which double-counted the missed time.",
+   "health_note": "Left elbow UCL repair with an internal brace (2026-05-22); mound work in spring, game-ready May or June (Bendix, 2026-09-29).",
+   "k": null,
+   "w": null
+  }
+ ],
+ "hitters": [
+  {
+   "player": "Coby Mayo",
+   "mlbam_id": 691723,
+   "pa_floor": 515,
+   "role": null,
+   "notes": "full-time finish (47 G / 51 team G, 3.5 PA/G); 600-PA full-time less ~8% platoon dock: R bat with .567 OPS vs RHP (291 PA), 36% of PA vs LHP",
+   "stage": null
+  },
+  {
+   "player": "Zack Gelof",
+   "mlbam_id": 680869,
+   "pa_floor": 580,
+   "role": null,
+   "notes": "full-time finish (44 G / 52, 3.6 PA/G); mild split (.885 vL / .764 vR), no dock",
+   "stage": null
+  },
+  {
+   "player": "Max Clark",
+   "mlbam_id": 703601,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "full-time finish (50 G / 50, 4.0 PA/G); L bat hit LHP 1.056, RHP .630 (206 PA sample) - no platoon dock; top prospect, young regular",
+   "stage": null
+  },
+  {
+   "player": "Spencer Jones",
+   "mlbam_id": 682987,
+   "pa_floor": 540,
+   "role": null,
+   "notes": "540 PA workload (Ben 2026-10-22); full-time finish (49 G / 49, 3.8 PA/G); L bat with reverse split (1.108 vL / .646 vR), faces LHP 20% - no dock",
+   "stage": null
+  },
+  {
+   "player": "Christian Encarnacion-Strand",
+   "mlbam_id": 687952,
+   "pa_floor": 530,
+   "role": null,
+   "notes": "full-time finish (49 G / 51, 3.5 PA/G); R bat, .743 vR / 1.010 vL (213 PA): ~5% platoon dock",
+   "stage": null
+  },
+  {
+   "player": "Dominic Canzone",
+   "mlbam_id": 686527,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "full-time finish (50 G / 51, 4.4 PA/G), 533 PA in 2026; no platoon split (.847 vL / .808 vR)",
+   "stage": null
+  },
+  {
+   "player": "Nathan Lukes",
+   "mlbam_id": 664770,
+   "pa_floor": 545,
+   "role": null,
+   "notes": "full-time finish (50 G / 51, 3.6 PA/G), 450 PA in 2026; L bat, .582 OPS vs LHP (86 PA): ~7% platoon dock",
+   "stage": null
+  },
+  {
+   "player": "Jose Ramirez",
+   "mlbam_id": 608070,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "healthy case: 2026 loss (125 G, 543 PA) was a hamate injury - non-recurring; 672-681 PA in 2024-25. 600 PA = ~0.92 of ATC (backtest: prior-year PA shortfall barely predicts next year, 0.84-0.90 x ATC); age 35 keeps it under 650",
+   "stage": null
+  },
+  {
+   "player": "Juan Soto",
+   "mlbam_id": 665742,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 111 G / 481 PA (4.3 PA/G) cut short; durable 2024-25 (157/160 G), age 29. Target = 0.92 x 150-G pace (650); engine had 536",
+   "stage": null
+  },
+  {
+   "player": "Jeremy Pena",
+   "mlbam_id": 665161,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 112 G / 483 PA (4.3 PA/G) cut short; durable 2024-25 (157/125 G), age 30. Target = 0.92 x 150-G pace (647); engine had 487",
+   "stage": null
+  },
+  {
+   "player": "Shea Langeliers",
+   "mlbam_id": 669127,
+   "pa_floor": 610,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 106 G / 467 PA (4.4 PA/G) cut short; durable 2024-25 (137/123 G), age 30. Target = 0.92 x 150-G pace (661); engine had 461",
+   "stage": null
+  },
+  {
+   "player": "Cody Bellinger",
+   "mlbam_id": 641355,
+   "pa_floor": 590,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 132 G / 562 PA (4.3 PA/G) cut short; durable 2024-25 (130/152 G), age 32. Target = 0.92 x 150-G pace (639); engine had 505",
+   "stage": null
+  },
+  {
+   "player": "Cal Raleigh",
+   "mlbam_id": 663728,
+   "pa_floor": 580,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 126 G / 530 PA (4.2 PA/G) cut short; durable 2024-25 (153/159 G), age 31. Target = 0.92 x 150-G pace (631); engine had 509",
+   "stage": null
+  },
+  {
+   "player": "Francisco Lindor",
+   "mlbam_id": 596019,
+   "pa_floor": 620,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 105 G / 469 PA (4.5 PA/G) cut short; durable 2024-25 (152/160 G), age 34. Target = 0.92 x 150-G pace (670); engine had 478",
+   "stage": null
+  },
+  {
+   "player": "Mookie Betts",
+   "mlbam_id": 605141,
+   "pa_floor": 590,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 123 G / 528 PA (4.3 PA/G) cut short; durable 2024-25 (116/150 G), age 35. Target = 0.92 x 150-G pace (644); engine had 505",
+   "stage": null
+  },
+  {
+   "player": "Vinnie Pasquantino",
+   "mlbam_id": 686469,
+   "pa_floor": 580,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 114 G / 481 PA (4.2 PA/G) cut short; durable 2024-25 (131/160 G), age 30. Target = 0.92 x 150-G pace (633); engine had 504",
+   "stage": null
+  },
+  {
+   "player": "Teoscar Hernandez",
+   "mlbam_id": 606192,
+   "pa_floor": 540,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 125 G / 491 PA (3.9 PA/G) cut short; durable 2024-25 (154/134 G), age 35. Target = 0.92 x 150-G pace (589); engine had 454",
+   "stage": null
+  },
+  {
+   "player": "Willy Adames",
+   "mlbam_id": 642715,
+   "pa_floor": 580,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 121 G / 505 PA (4.2 PA/G) cut short; durable 2024-25 (161/160 G), age 32. Target = 0.92 x 150-G pace (626); engine had 492",
+   "stage": null
+  },
+  {
+   "player": "Heliot Ramos",
+   "mlbam_id": 671218,
+   "pa_floor": 540,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 112 G / 442 PA (3.9 PA/G) cut short; durable 2024-25 (121/157 G), age 28. Target = 0.92 x 150-G pace (592); engine had 492",
+   "stage": null
+  },
+  {
+   "player": "Willi Castro",
+   "mlbam_id": 650489,
+   "pa_floor": 550,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 120 G / 477 PA (4.0 PA/G) cut short; durable 2024-25 (158/120 G), age 30. Target = 0.92 x 150-G pace (596); engine had 462",
+   "stage": null
+  },
+  {
+   "player": "Ryan O'Hearn",
+   "mlbam_id": 656811,
+   "pa_floor": 570,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 110 G / 451 PA (4.1 PA/G) cut short; durable 2024-25 (142/144 G), age 34. Target = 0.92 x 150-G pace (615); engine had 415",
+   "stage": null
+  },
+  {
+   "player": "Kazuma Okamoto",
+   "mlbam_id": 672960,
+   "pa_floor": 600,
+   "role": null,
+   "notes": "full-time regular, no injury: 156 G / 636 PA (4.1 PA/G) x 150 G = ~610; engine had 507",
+   "stage": null
+  },
+  {
+   "player": "Kyle Karros",
+   "mlbam_id": 691720,
+   "pa_floor": 550,
+   "role": null,
+   "notes": "healthy case, no injury dock: 2026 concussion (IL Aug 12-21, Aug 23-Sep 7; everyday after return). 475 PA / 131 G (3.6 PA/G) x 150 G = ~545; engine had 394",
+   "stage": null
+  },
+  {
+   "player": "Max Muncy",
+   "mlbam_id": 571970,
+   "pa_floor": 480,
+   "role": null,
+   "notes": "real dock (age/history): 561 PA in 2026 but 293/388 in 2024-25, age 37; matches followup_late_season_regulars suggestion; engine had 420",
+   "stage": null
+  },
+  {
+   "player": "Munetaka Murakami",
+   "mlbam_id": 808959,
+   "pa_floor": 590,
+   "role": null,
+   "notes": "healthy case, no injury dock: hamstring strain May 30-Jul 10, everyday after return; 553 PA / 127 G (4.35 PA/G) x 150 = ~650, x0.92 = ~600, trimmed to 590 for first MLB year; engine had 537",
+   "stage": null
+  },
+  {
+   "player": "Bryce Eldridge",
+   "mlbam_id": 805811,
+   "pa_floor": 550,
+   "role": null,
+   "notes": "regular since May 4 recall (not an injury absence): 448 PA / 107 G (4.2 PA/G) x 150 = ~630; 550 because 2027 job unproven (rookie); concussion Sep 18 not modeled; engine had 418",
+   "stage": null
+  },
+  {
+   "player": "Josh Jung",
+   "mlbam_id": 673962,
+   "pa_floor": 530,
+   "role": null,
+   "notes": "history-capped (Ben 2026-11-25: target 530 PA is the final; the engine board has no team rescale): calf strain Jul22-Sep12 + hand fracture Sep 26 (one-off), but 122/46/131/104 G in 2023-26 and never above 515 PA; 530 = just above his own full-season ceiling (515), not the 150-G pace (~640); engine had 481 (2026-11-23: 446.2)",
+   "stage": null
+  },
+  {
+   "player": "Giancarlo Stanton",
+   "mlbam_id": 519317,
+   "pa_floor": 450,
+   "role": null,
+   "notes": "healthy case (Ben, 2026-10-07; refreshed 2026-11-25: target 450 PA is the board value, the engine board has no team rescale): healthy enough to play and regular DH/OF role when healthy; 2026 was 96 PA / 24 G (injury ended it Apr 24), 459/280 PA in 2024-25. Backtest: PA history alone cannot see health, so this is the explicit health call; engine had 33 (2026-11-23: 33.3)",
+   "stage": null
+  },
+  {
+   "player": "Ethan Salas",
+   "mlbam_id": 806956,
+   "pa_floor": 420,
+   "role": null,
+   "notes": "Ben 2026-10-09: young catcher with 40 PA / 16 G since the Sep 2 call-up (10 C, 5 DH; 2.5 PA/G = backup usage). At least a half-time catcher in 2027, probably more; hand-set 420 over the measured 260 pace",
+   "stage": "post"
+  },
+  {
+   "player": "Carter Jensen",
+   "mlbam_id": 695600,
+   "pa_floor": 580,
+   "role": null,
+   "notes": "Ben 2026-11-10: young everyday catcher (149 G / 603 PA in 2026, 106 C + 42 DH); engine 489 PA came from sharing the ~1,000-PA catcher cap with Salvador Perez; hand-set 580 (full-time catcher pace)",
+   "stage": null
+  },
+  {
+   "player": "Willson Contreras",
+   "mlbam_id": 575929,
+   "pa_floor": 530,
+   "role": null,
+   "notes": "Ben 2026-11-10: 130 G / 535 PA in 2026 as a 1B/DH; engine 428 PA looked light despite a crowded BOS corner; hand-set 530",
+   "stage": null
+  }
+ ]
+}
