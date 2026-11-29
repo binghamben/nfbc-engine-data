@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "12b85ce6c4db74e0cc4c4955e4ffa5069782fb60bfa32dbdac59ed112c2dd1bd",
+  "pitcher_role_overrides.csv": "eea599d44bff304a002e16ca1bbe07406ed730696fdc919450f791c3d326d774",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -120,9 +120,9 @@
    "player": "Adrian Morejon",
    "mlbam_id": 670970,
    "ip_floor": 65,
-   "sv": null,
+   "sv": 0,
    "role": null,
-   "notes": "Ben 2026-11-29 (News Scout): signed with TOR, 5 years / $115MM (https://www.mlbtraderumors.com/2026/11/blue-jays-to-sign-adrian-morejon.html). Setup man behind closer Louis Varland, with Tyler Rogers also in the mix, so SV stays blank (no saves target; holds are not tracked). 65 IP relief line kept. Was (Ben 2026-11-23): free agent who wants to relieve with his new team (FanGraphs Mining the News card #60); replaced the 2026-10-30 rotation call (120 IP).",
+   "notes": "Ben 2026-11-29 (News Scout): signed with TOR, 5 years / $115MM (https://www.mlbtraderumors.com/2026/11/blue-jays-to-sign-adrian-morejon.html). Setup man behind closer Louis Varland, with Tyler Rogers also in the mix. Explicit 0 SV supersedes the committee projection. 65 IP relief floor kept. Was (Ben 2026-11-23): free agent who wants to relieve with his new team (FanGraphs Mining the News card #60); replaced the 2026-10-30 rotation call (120 IP).",
    "health_note": null,
    "k": null,
    "w": null
