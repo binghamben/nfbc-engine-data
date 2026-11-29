@@ -2,8 +2,8 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); sv is used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "58ab253e6c50371d10713650a5b11df3d5a000d69eee58c564be8fdd2b3010a2",
-  "hitter_pt_overrides.csv": "4a87d781b7741c7be571d3b9597468f4ca6ae0a243134f45fa068a605197dfd7"
+  "pitcher_role_overrides.csv": "12b85ce6c4db74e0cc4c4955e4ffa5069782fb60bfa32dbdac59ed112c2dd1bd",
+  "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
   {
@@ -122,7 +122,7 @@
    "ip_floor": 65,
    "sv": null,
    "role": null,
-   "notes": "Ben 2026-11-23: free agent who wants to relieve with his new team (FanGraphs Mining the News card #60); 65 IP relief line, SV blank until he signs. Replaces the 2026-10-30 rotation call (120 IP).",
+   "notes": "Ben 2026-11-29 (News Scout): signed with TOR, 5 years / $115MM (https://www.mlbtraderumors.com/2026/11/blue-jays-to-sign-adrian-morejon.html). Setup man behind closer Louis Varland, with Tyler Rogers also in the mix, so SV stays blank (no saves target; holds are not tracked). 65 IP relief line kept. Was (Ben 2026-11-23): free agent who wants to relieve with his new team (FanGraphs Mining the News card #60); replaced the 2026-10-30 rotation call (120 IP).",
    "health_note": null,
    "k": null,
    "w": null
@@ -408,6 +408,14 @@
    "pa_floor": 530,
    "role": null,
    "notes": "Ben 2026-11-10: 130 G / 535 PA in 2026 as a 1B/DH; engine 428 PA looked light despite a crowded BOS corner; hand-set 530",
+   "stage": null
+  },
+  {
+   "player": "Leody Taveras",
+   "mlbam_id": 665750,
+   "pa_floor": 250,
+   "role": null,
+   "notes": "Ben 2026-11-29 (News Scout): Mets minor league deal as a bench OF (https://www.mlbtraderumors.com/2026/11/mets-to-sign-leody-taveras-to-minor-league-deal.html); behind Soto / Benge / Ewing. 250 PA = median engine PA of a team's 4th OF on the 2027 board (254); force = 1 lowers the engine line (398 PA, 482 PA with BAL in 2026), affects only his line, no team rebalance",
    "stage": null
   }
  ]
