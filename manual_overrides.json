@@ -1,6 +1,6 @@
 {
  "season": 2027,
- "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); sv is used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
+ "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
   "pitcher_role_overrides.csv": "12b85ce6c4db74e0cc4c4955e4ffa5069782fb60bfa32dbdac59ed112c2dd1bd",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
@@ -413,7 +413,8 @@
   {
    "player": "Leody Taveras",
    "mlbam_id": 665750,
-   "pa_floor": 250,
+   "pa_target": 250,
+   "force": true,
    "role": null,
    "notes": "Ben 2026-11-29 (News Scout): Mets minor league deal as a bench OF (https://www.mlbtraderumors.com/2026/11/mets-to-sign-leody-taveras-to-minor-league-deal.html); behind Soto / Benge / Ewing. 250 PA = median engine PA of a team's 4th OF on the 2027 board (254); force = 1 lowers the engine line (398 PA, 482 PA with BAL in 2026), affects only his line, no team rebalance",
    "stage": null
