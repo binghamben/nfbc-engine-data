@@ -17,9 +17,9 @@
   },
   "generated_at": "2026-11-13 20:01:32.918965+00:00",
   "client": {
-    "source_head": "399c172e361eda25860567368d8862326ca2d59f",
+    "source_head": "a567dafb58bbadf3a7af0f6b1b9d055c2f604837",
     "working_tree_changes": false,
     "sha256": "e4292cadce1ace4b9ed814e59a08366d29509c0e2cda91314cff374622ffcb53"
   },
-  "published_at": "2026-11-29T22:08:50.223719+00:00"
+  "published_at": "2026-11-30T00:05:58.392853+00:00"
 }
