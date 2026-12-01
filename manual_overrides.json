@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "7fad8a9e02a109f86221c48c415ba3c4174fb0a1302ef5a6936de2ab9d0b603c",
+  "pitcher_role_overrides.csv": "028ea41708e2d45c06a5b1358a09384135d8fb659dff93abc39050fbb4039559",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -275,6 +275,102 @@
    "sv": null,
    "role": null,
    "notes": "Reviewed relief workload baseline.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Yusei Kikuchi",
+   "mlbam_id": 579328,
+   "ip_target": 150,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved healthy-season workload after his late-2026 return from shoulder tightness.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Blake Snell",
+   "mlbam_id": 605483,
+   "ip_target": 92.5,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved midpoint of the 90–95 IP workload review.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Tyler Glasnow",
+   "mlbam_id": 607192,
+   "ip_target": 107.5,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved midpoint of the 105–110 IP workload review.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Max Fried",
+   "mlbam_id": 608331,
+   "ip_target": 170,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved healthy-season target assuming a normal spring buildup after elbow surgery.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Shohei Ohtani",
+   "mlbam_id": 660271,
+   "ip_target": 85.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Keep the existing pitching workload per Ben.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Ryne Nelson",
+   "mlbam_id": 669194,
+   "ip_target": 137.5,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved healthy-season midpoint assuming a starter buildup after his elbow strain.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Jack Leiter",
+   "mlbam_id": 683004,
+   "ip_target": 137.5,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved midpoint of the 135–140 IP workload review.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Tatsuya Imai",
+   "mlbam_id": 837227,
+   "ip_target": 137.5,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Approved midpoint of the 135–140 IP workload review informed by his NPB history.",
    "health_note": null,
    "k": null,
    "w": null
