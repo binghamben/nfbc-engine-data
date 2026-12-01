@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "028ea41708e2d45c06a5b1358a09384135d8fb659dff93abc39050fbb4039559",
+  "pitcher_role_overrides.csv": "99d0e915c1145820cfddbf6cec2ea5eb7c8a4d426474ea0a99b702f622e549cc",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
