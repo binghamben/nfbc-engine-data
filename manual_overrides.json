@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "52097ad9e95ab90c63c5440398d9e7c54a80b9c1361515c855722153aa19fd1a",
+  "pitcher_role_overrides.csv": "7fad8a9e02a109f86221c48c415ba3c4174fb0a1302ef5a6936de2ab9d0b603c",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -228,6 +228,54 @@
    "role": null,
    "notes": "2027 healthy starter workload with about 10 IP growth over his comeback season.",
    "health_note": "Second Tommy John surgery in December 2024 and missed 2025. Returned for 117.67 combined MLB and Triple-A IP in 2026.",
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Jhony Brito",
+   "mlbam_id": 666745,
+   "ip_target": 105,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed healthy-case starter workload.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Jose Cabrera",
+   "mlbam_id": 703615,
+   "ip_target": 155.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed starter workload based on minor-league usage.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Brett Kerry",
+   "mlbam_id": 695049,
+   "ip_target": 152.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed starter workload based on minor-league usage.",
+   "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Luis Medina",
+   "mlbam_id": 665622,
+   "ip_target": 71.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed relief workload baseline.",
+   "health_note": null,
    "k": null,
    "w": null
   }
