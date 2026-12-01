@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "86ba870f5b30ff1382984cdb26dec3ceff4f017049cb8c40a9176db5a5593ea0",
+  "pitcher_role_overrides.csv": "0cb7d177788f6aaf7906d422c17be0503c83515fbf553d2ef62576322512c441",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -174,11 +174,11 @@
   {
    "player": "Spencer Strider",
    "mlbam_id": 675911,
-   "ip_target": 120,
+   "ip_target": 110,
    "force": true,
    "sv": null,
    "role": null,
-   "notes": "Ben: 120 IP for 2027.",
+   "notes": "Ben: 110 IP for 2027.",
    "health_note": "Expected ready for spring training. About 39 IP in 2026 and 125 IP in 2025 support a limited workload.",
    "k": null,
    "w": null
@@ -186,11 +186,11 @@
   {
    "player": "Pablo López",
    "mlbam_id": 641154,
-   "ip_target": 135,
+   "ip_target": 120,
    "force": true,
    "sv": null,
    "role": null,
-   "notes": "Ben: 135 IP for 2027.",
+   "notes": "Ben: 120 IP for 2027.",
    "health_note": "Recently threw a bullpen and expected ready for spring training. About 75 IP in 2026 after 185 IP in 2025.",
    "k": null,
    "w": null
