@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "e49387a1cac0ad80f57fcce434b726d895353ec794cb80e12bf07841a8c07b1b",
+  "pitcher_role_overrides.csv": "52097ad9e95ab90c63c5440398d9e7c54a80b9c1361515c855722153aa19fd1a",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -216,6 +216,18 @@
    "role": null,
    "notes": "Best combined MLB and MiLB workload in 2025-2026 was 112 IP in 2025. Add 10 IP for 2027 upside.",
    "health_note": null,
+   "k": null,
+   "w": null
+  },
+  {
+   "player": "Braxton Garrett",
+   "mlbam_id": 666129,
+   "ip_target": 128,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "2027 healthy starter workload with about 10 IP growth over his comeback season.",
+   "health_note": "Second Tommy John surgery in December 2024 and missed 2025. Returned for 117.67 combined MLB and Triple-A IP in 2026.",
    "k": null,
    "w": null
   }
