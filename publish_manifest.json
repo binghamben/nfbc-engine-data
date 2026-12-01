@@ -7,7 +7,7 @@
     "draft_overlay.json": "1831ed199269ff159db869e20fd251d37955ea47183cc9becbac0e977c700d2c",
     "faab.json": "01f03dca21f702986d265868af1033e19967cc72bc8bce89b9ff1cba15e774ac",
     "l30.json": "05618a4962fda9056c0c4a05549ca0ff645e6f1e576217d1cf8a1023def99b62",
-    "manual_overrides.json": "4ea77d1393e93d8dfc8a2f887f35c7d8bdf20b5ca71f392a1d3b60278318d833",
+    "manual_overrides.json": "3330ea06bd519ebc1288d959a664e004a630a1c1112c6be592b6db8cec8c364e",
     "projections.json": "1e6a2f2fa377b0ba9e001092a68706c99f01048e0bbd8478a2fc20d70740d206",
     "projections_next.json": "29293ed05888596c6528211b22e258d2caeb8bf657a84ca1754651d679094c07",
     "prospect_movement.json": "8f14fded0202401c1d1c7bf170bb0a345c971b2ba8a8f39b59e3fff63a6c1c23",
@@ -21,5 +21,5 @@
     "working_tree_changes": false,
     "sha256": "e4292cadce1ace4b9ed814e59a08366d29509c0e2cda91314cff374622ffcb53"
   },
-  "published_at": "2026-12-01T02:23:41.058722+00:00"
+  "published_at": "2026-12-01T02:53:42.654858+00:00"
 }
