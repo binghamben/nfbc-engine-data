@@ -2,7 +2,7 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "99d0e915c1145820cfddbf6cec2ea5eb7c8a4d426474ea0a99b702f622e549cc",
+  "pitcher_role_overrides.csv": "eba960f39ecf29aa20c73c7376061af842c24af88d9d06cd01baa154f38cc964",
   "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
  },
  "pitchers": [
@@ -217,7 +217,7 @@
    "notes": "Best combined MLB and MiLB workload in 2025-2026 was 112 IP in 2025. Add 10 IP for 2027 upside.",
    "health_note": null,
    "k": null,
-   "w": null
+   "w": 6.9
   },
   {
    "player": "Braxton Garrett",
@@ -265,7 +265,7 @@
    "notes": "Reviewed starter workload based on minor-league usage.",
    "health_note": null,
    "k": null,
-   "w": null
+   "w": 7.1
   },
   {
    "player": "Luis Medina",
@@ -373,7 +373,187 @@
    "notes": "Approved midpoint of the 135–140 IP workload review informed by his NPB history.",
    "health_note": null,
    "k": null,
-   "w": null
+   "w": 6.5
+  },
+  {
+   "player": "Connelly Early",
+   "mlbam_id": 813349,
+   "ip_target": 129.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Established MLB starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 7.1
+  },
+  {
+   "player": "Drew Rasmussen",
+   "mlbam_id": 656876,
+   "ip_target": 172,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 full starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 11.7
+  },
+  {
+   "player": "Davis Martin",
+   "mlbam_id": 663436,
+   "ip_target": 151,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Regular starter usage before abbreviated outings.",
+   "health_note": null,
+   "k": null,
+   "w": 6.6
+  },
+  {
+   "player": "Randy Vásquez",
+   "mlbam_id": 681190,
+   "ip_target": 143.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Partial credit for deeper late starts.",
+   "health_note": null,
+   "k": null,
+   "w": 8.1
+  },
+  {
+   "player": "Jared Jones",
+   "mlbam_id": 683003,
+   "ip_target": 130.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Recent starter buildup.",
+   "health_note": null,
+   "k": null,
+   "w": 7.9
+  },
+  {
+   "player": "Seth Lugo",
+   "mlbam_id": 607625,
+   "ip_target": 172.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 8.7
+  },
+  {
+   "player": "Ryan Gusto",
+   "mlbam_id": 687473,
+   "ip_target": 132.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Recent starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 6.4
+  },
+  {
+   "player": "Christian Scott",
+   "mlbam_id": 681035,
+   "ip_target": 123.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Recent starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 6.2
+  },
+  {
+   "player": "Max Scherzer",
+   "mlbam_id": 453286,
+   "ip_target": 103.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Five innings per start.",
+   "health_note": null,
+   "k": null,
+   "w": 4.9
+  },
+  {
+   "player": "Logan Webb",
+   "mlbam_id": 657277,
+   "ip_target": 207,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Established starter depth.",
+   "health_note": null,
+   "k": null,
+   "w": 14.1
+  },
+  {
+   "player": "Sean Burke",
+   "mlbam_id": 680732,
+   "ip_target": 172.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. Starter scenario with similar wins if mixed.",
+   "health_note": null,
+   "k": null,
+   "w": 9.9
+  },
+  {
+   "player": "Miles Mikolas",
+   "mlbam_id": 571945,
+   "ip_target": 156.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 role split scenario with about 85 relief IP.",
+   "health_note": null,
+   "k": null,
+   "w": 6.6
+  },
+  {
+   "player": "Cal Quantrill",
+   "mlbam_id": 615698,
+   "ip_target": 128.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 role split scenario with about 39 relief IP.",
+   "health_note": null,
+   "k": null,
+   "w": 7.2
+  },
+  {
+   "player": "Griffin Jax",
+   "mlbam_id": 643377,
+   "ip_target": 115.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 role split scenario with about nine relief IP.",
+   "health_note": null,
+   "k": null,
+   "w": 6
+  },
+  {
+   "player": "Ian Seymour",
+   "mlbam_id": 693855,
+   "ip_target": 143,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed 2027 workload and wins. 2026 role split scenario with about 60 relief IP.",
+   "health_note": null,
+   "k": null,
+   "w": 8.2
   }
  ],
  "hitters": [
