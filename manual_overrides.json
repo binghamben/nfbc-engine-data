@@ -2,8 +2,8 @@
  "season": 2027,
  "about": "Ben's manual overrides on the nfbcmanager.com 2027 board. ip_floor / pa_floor are raise-only floors (final = max(engine, override)); ip_target and pa_target with force=true and sv are used as set. role is derived: 'saves' = an SV target is set (the override files store IP/SV targets, not a role label).",
  "sources": {
-  "pitcher_role_overrides.csv": "eba960f39ecf29aa20c73c7376061af842c24af88d9d06cd01baa154f38cc964",
-  "hitter_pt_overrides.csv": "2d331975a0fa4e253b8b118d0e539cab8c12837ceaeafb8f44418dabd3e05442"
+  "pitcher_role_overrides.csv": "346c0a5ddb1b701a0f0e3a37b3fd8299045063578ac3b1f5432f246f1b315e6a",
+  "hitter_pt_overrides.csv": "4ce730a20a78fd3b1fb7e97bf4dbe85798d33d2a72109655777c063d3347c60a"
  },
  "pitchers": [
   {
@@ -226,10 +226,10 @@
    "force": true,
    "sv": null,
    "role": null,
-   "notes": "2027 healthy starter workload with about 10 IP growth over his comeback season.",
+   "notes": "Reviewed starter scenario at 4.9 IP per start with conservative win odds.",
    "health_note": "Second Tommy John surgery in December 2024 and missed 2025. Returned for 117.67 combined MLB and Triple-A IP in 2026.",
    "k": null,
-   "w": null
+   "w": 6.7
   },
   {
    "player": "Jhony Brito",
@@ -554,6 +554,66 @@
    "health_note": null,
    "k": null,
    "w": 8.2
+  },
+  {
+   "player": "Brandon Pfaadt",
+   "mlbam_id": 694297,
+   "ip_target": 176.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Reviewed workload and wins. 32 wins in 84 starts over 2024-26 supports about 11.2 wins in 29.4 starts.",
+   "health_note": null,
+   "k": null,
+   "w": 11.2
+  },
+  {
+   "player": "Logan Allen",
+   "mlbam_id": 671106,
+   "ip_target": 156.7,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Starter workload scenario. Matches 156.7 IP and 29 starts in 2025. 15 wins in 51 starts over 2024-26 supports the existing win estimate.",
+   "health_note": null,
+   "k": null,
+   "w": 8.5
+  },
+  {
+   "player": "Justin Steele",
+   "mlbam_id": 657006,
+   "ip_target": 120,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Healthy rotation case below his 134.7 IP in 2024. About 5.2 IP per start and 2024-25 wins per start.",
+   "health_note": "Missed the 2026 MLB season and made rehab appearances late in the year.",
+   "k": null,
+   "w": 6.6
+  },
+  {
+   "player": "Joe Musgrove",
+   "mlbam_id": 605397,
+   "ip_target": 110,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Healthy rotation case with a build-up allowance. Uses 2024 start depth and win rate as anchors.",
+   "health_note": "Missed the 2026 MLB regular season following elbow surgery and returned in the postseason.",
+   "k": null,
+   "w": 6.6
+  },
+  {
+   "player": "Zack Littell",
+   "mlbam_id": 641793,
+   "ip_target": 124.3,
+   "force": true,
+   "sv": null,
+   "role": null,
+   "notes": "Conditional MLB swingman workload after signing a minor-league deal. Repeats his 2026 split of 14 starts and about 57 relief IP.",
+   "health_note": null,
+   "k": null,
+   "w": 8
   }
  ],
  "hitters": [
@@ -812,6 +872,24 @@
    "force": true,
    "role": null,
    "notes": "Ben 2026-11-29 (News Scout): Mets minor league deal as a bench OF (https://www.mlbtraderumors.com/2026/11/mets-to-sign-leody-taveras-to-minor-league-deal.html); behind Soto / Benge / Ewing. 250 PA = median engine PA of a team's 4th OF on the 2027 board (254); force = 1 lowers the engine line (398 PA, 482 PA with BAL in 2026), affects only his line, no team rebalance",
+   "stage": null
+  },
+  {
+   "player": "Carlos Correa",
+   "mlbam_id": 621043,
+   "pa_target": 450,
+   "force": true,
+   "role": null,
+   "notes": "Healthy-case workload based on 584 PA in 2025 and expected spring return after a shortened 2026.",
+   "stage": null
+  },
+  {
+   "player": "Brendan Donovan",
+   "mlbam_id": 680977,
+   "pa_target": 425,
+   "force": true,
+   "role": null,
+   "notes": "Healthy-case workload after concussion-shortened 2026 with a discount for uncertain position and playing time.",
    "stage": null
   }
  ]
