@@ -10,8 +10,8 @@
     "manual_overrides.json": "338abd732bacbf7c75239564481092432b964a15e13c5fecb39a1936e35ec7ff",
     "projections.json": "1e6a2f2fa377b0ba9e001092a68706c99f01048e0bbd8478a2fc20d70740d206",
     "projections_next.json": "29293ed05888596c6528211b22e258d2caeb8bf657a84ca1754651d679094c07",
-    "prospect_movement.json": "edf636bbfd58e5c91b0b69fff816694d8f25bf189f632897c6017e52cb53ae15",
-    "prospects.json": "b5c5e3bb27e0d2d7bd4629e5d3f833843234b515df69756de7b1fa254f58312c",
+    "prospect_movement.json": "95333aaf294d4266b487266185911b2167c438ef2a04b2405c432779beecc7b1",
+    "prospects.json": "a0135df8c34b77b3ee4ea91a09933757ae0ee14f72ce6edd0571ed78962e15b5",
     "README.md": "13d64f5b6df067c851e8fafe4c60773ad06f04c81b4f76c821a9dcc4df6188f5",
     "skills.json": "c6aa1f9a641b02ddf4c7eef09be8a3fea8cda8cae64aa9afee9cde9b605716e7"
   },
@@ -21,5 +21,5 @@
     "working_tree_changes": false,
     "sha256": "e4292cadce1ace4b9ed814e59a08366d29509c0e2cda91314cff374622ffcb53"
   },
-  "published_at": "2026-12-03T00:02:52.141779+00:00"
+  "published_at": "2026-12-03T07:38:20.138442+00:00"
 }
