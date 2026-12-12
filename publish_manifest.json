@@ -3,7 +3,7 @@
     ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bookmarklet-loader.txt": "ae592c75281825d3ce6cfc4ed2a8d88a3aeca467749b626c7cf24d38060792bf",
-    "bookmarklet.js": "e4292cadce1ace4b9ed814e59a08366d29509c0e2cda91314cff374622ffcb53",
+    "bookmarklet.js": "3cbf249359adfc774b28610c262617b1efdc9665660dfe37bb08b5b13875251f",
     "draft_overlay.json": "5e2e47a8cf01a0e222e0cb355f8569af67a7b534d8ea945c6175c6ccfc3995d7",
     "faab.json": "01f03dca21f702986d265868af1033e19967cc72bc8bce89b9ff1cba15e774ac",
     "l30.json": "05618a4962fda9056c0c4a05549ca0ff645e6f1e576217d1cf8a1023def99b62",
@@ -17,9 +17,9 @@
   },
   "generated_at": "2026-11-13 20:01:32.918965+00:00",
   "client": {
-    "source_head": "23a30109b0e9d02b1b91df0202034e7080416f70",
+    "source_head": "2bba99f7daf2b9abafeb9d54c67c53f86912134d",
     "working_tree_changes": false,
-    "sha256": "e4292cadce1ace4b9ed814e59a08366d29509c0e2cda91314cff374622ffcb53"
+    "sha256": "3cbf249359adfc774b28610c262617b1efdc9665660dfe37bb08b5b13875251f"
   },
-  "published_at": "2026-12-12T13:08:37.788820+00:00"
+  "published_at": "2026-12-12T17:02:44.140451+00:00"
 }

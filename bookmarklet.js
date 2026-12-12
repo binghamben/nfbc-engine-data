@@ -1,4 +1,4 @@
-// NFBC_SOURCE_COMMIT 399c172e361eda25860567368d8862326ca2d59f
+// NFBC_SOURCE_COMMIT 2bba99f7daf2b9abafeb9d54c67c53f86912134d
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -12447,6 +12447,20 @@ This is the complete serialized save diff. Continue and reload the page?`
     return `${p.k}|${p.s}|${p.t}`;
   }
   __name(rowKey, "rowKey");
+  function boardRank(p) {
+    return p.ar ?? p.er;
+  }
+  __name(boardRank, "boardRank");
+  function rankDetails(p) {
+    if (p.ar == null) return `Engine board #${p.er ?? "\u2014"}`;
+    return [
+      `Personal board #${p.ar}`,
+      p.sr != null && `SP #${p.sr}`,
+      p.st && `Tier ${p.st}`,
+      `Engine #${p.er ?? "\u2014"}`
+    ].filter(Boolean).join(" \xB7 ");
+  }
+  __name(rankDetails, "rankDetails");
   function remainingRanks(players, pool) {
     const byName = /* @__PURE__ */ new Map();
     for (const e of pool ?? []) {
@@ -12455,7 +12469,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       else byName.set(e.key, [e]);
     }
     const available = pool ? (p) => isAvailable(p, byName) : null;
-    const sorted = players.filter((p) => p.er != null).sort((a, b) => a.er - b.er);
+    const sorted = players.filter((p) => boardRank(p) != null).sort((a, b) => boardRank(a) - boardRank(b));
     const ranks = /* @__PURE__ */ new Map();
     for (const p of players) {
       if (!available || available(p)) ranks.set(`avail:${rowKey(p)}`, 1);
@@ -12463,7 +12477,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     let next = 1;
     for (const p of sorted) {
       if (available && !available(p)) continue;
-      ranks.set(rowKey(p), available ? next++ : p.er);
+      ranks.set(rowKey(p), available ? next++ : boardRank(p));
     }
     const byUpside = players.filter((p) => p.uv != null).sort((a, b) => b.uv - a.uv);
     let nextUp = 1;
@@ -12566,7 +12580,8 @@ This is the complete serialized save diff. Continue and reload the page?`
     if (modelLabel) {
       const label = document.createElement("span");
       label.className = "nfbc-model-label";
-      label.textContent = "MODEL";
+      if (p.ar == null) label.textContent = "MODEL";
+      else label.textContent = "MY RANK";
       el.appendChild(label);
     }
     const hole = /* @__PURE__ */ __name((tag, cls = "") => {
@@ -12625,7 +12640,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       el.appendChild(up);
     } else if (aligned) hole("em");
     const lines = [
-      `Engine rank among remaining: ${rank ?? "\u2014"} \xB7 board rank ${p.er ?? "\u2014"}`,
+      `Rank among remaining: ${rank ?? "\u2014"} \xB7 ${rankDetails(p)}`,
       `SGP ${p.sgp ?? "\u2014"} \xB7 VOR ${p.vor ?? "\u2014"} \xB7 $${p.d ?? "\u2014"} \xB7 Tier ${p.tier ?? "\u2014"}`,
       `2027 pos: ${p.pos || "\u2014"}`
     ];
@@ -12670,7 +12685,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, posEl?.textContent ?? "");
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}`;
+    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (row.dataset.nfbcOv === stamp) return;
     row.dataset.nfbcOv = stamp;
     row.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
@@ -12700,7 +12715,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, shownPos.replace(/\//g, " "));
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}`;
+    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (item.dataset.nfbcOv === stamp) return;
     item.dataset.nfbcOv = stamp;
     item.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
@@ -12745,7 +12760,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const slot = (select?.selectedOptions[0]?.textContent ?? select?.value ?? "").replace(/^string:/, "").trim();
     if (!name) return;
     const player = pickPlayer(index, name, "", slot);
-    const stamp = `${name}|${slot}|${player?.pos ?? ""}|elig2027`;
+    const stamp = `${name}|${slot}|${player?.pos ?? ""}|elig2027|${player ? rankDetails(player) : ""}`;
     if (row.dataset.nfbcOv === stamp) return;
     row.dataset.nfbcOv = stamp;
     row.querySelectorAll(".nfbc-ov, .nfbc-ov-pos, .nfbc-ov-flag").forEach((e) => e.remove());
@@ -12784,7 +12799,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, shownPos.replace(/\//g, " "));
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}`;
+    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (box.dataset.nfbcOv === stamp) return;
     box.dataset.nfbcOv = stamp;
     box.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
@@ -12961,8 +12976,11 @@ This is the complete serialized save diff. Continue and reload the page?`
     const openSlots = openRosterSlots();
     const queued = queuedPlayerNames();
     const expanded = strip.dataset.expanded === "true";
+    const personal = players.some((p) => p.ar != null);
     const stamp = [
-      ...[...best, ...byAdp, ...myTargets].map((p) => `${rowKey(p)}:${ranks.get(rowKey(p))}:${p.adp}:${p.adpn}:${p.adps}:${p.vor}`),
+      targets.personalStatus,
+      personal,
+      ...[...best, ...byAdp, ...myTargets].map((p) => `${rowKey(p)}:${ranks.get(rowKey(p))}:${p.adp}:${p.adpn}:${p.adps}:${p.vor}:${rankDetails(p)}`),
       `open:${openSlots.sort().join("/")}`,
       `queue:${[...queued].sort().join("/")}`,
       `expanded:${expanded}`,
@@ -12971,7 +12989,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     if (strip.dataset.stamp === stamp) return;
     strip.dataset.stamp = stamp;
     strip.textContent = "";
-    strip.title = "MODEL \xB7 rank among remaining players \xB7 VOR \xB7 ADP";
+    strip.title = [targets.personalStatus, personal ? "Personal order" : "MODEL", "rank among remaining players \xB7 engine VOR \xB7 ADP"].filter(Boolean).join(" \xB7 ");
     const addRow = /* @__PURE__ */ __name((label, subtitle, list, chip) => {
       const row = document.createElement("div");
       row.className = "nfbc-row";
@@ -12992,7 +13010,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       for (const p of shown) {
         const c = document.createElement("span");
         c.className = "chip";
-        c.title = `${p.n} (${p.t}) \u2014 click to find in the list`;
+        c.title = `${p.n} (${p.t}) \xB7 ${rankDetails(p)} \u2014 click to find in the list`;
         if (queued.has(p.k)) {
           c.dataset.queued = "true";
           c.title += " \xB7 already in your NFBC queue";
@@ -13058,7 +13076,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       e.textContent = shortPos(p);
       return e;
     }, "posSpan");
-    addRow("Best", "rank \xB7 value", best, (p, c) => {
+    addRow(personal ? "My Best" : "Best", personal ? "rank \xB7 model VOR" : "rank \xB7 value", best, (p, c) => {
       const rk = document.createElement("b");
       const r = ranks.get(rowKey(p));
       rk.style.background = rankColor(r);
@@ -13096,7 +13114,7 @@ This is the complete serialized save diff. Continue and reload the page?`
         const modelRank = document.createElement("span");
         modelRank.className = "model-rank";
         modelRank.textContent = `R#${remaining}`;
-        modelRank.title = "Model rank among players still available";
+        modelRank.title = `Rank among players still available \xB7 ${rankDetails(p)}`;
         c.appendChild(modelRank);
       }
       if (p.vor != null) {
@@ -13155,7 +13173,7 @@ This is the complete serialized save diff. Continue and reload the page?`
   }
   __name(fetchPool, "fetchPool");
   function draftableOverlayPlayers(players) {
-    return players.filter((p) => nameKey(p.n || p.k) !== "hiroto saiki");
+    return players.filter((p) => nameKey(p.n || p.k) !== "hiroto saiki" && !(p.ar != null && p.st === "7"));
   }
   __name(draftableOverlayPlayers, "draftableOverlayPlayers");
   function overlayPlayersFromDocument(doc, mode) {
@@ -13183,8 +13201,9 @@ This is the complete serialized save diff. Continue and reload the page?`
     }
     let players = draftableOverlayPlayers(resp.players);
     let index = buildIndex(players);
-    const targets = { ready: resp.targetsReady, error: resp.targetsError, poolReady: false };
-    let ranks = remainingRanks(players, null);
+    const targets = { personalStatus: resp.personalStatus, ready: resp.targetsReady, error: resp.targetsError, poolReady: false };
+    let latestPool = null;
+    let ranks = remainingRanks(players, latestPool);
     const run = /* @__PURE__ */ __name(() => {
       enableAvailablePlayerScrolling();
       renderBestAvailable(players, ranks, targets);
@@ -13196,6 +13215,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const refreshPool = /* @__PURE__ */ __name(async () => {
       const pool = await fetchPool();
       if (pool) {
+        latestPool = pool;
         targets.poolReady = true;
         ranks = remainingRanks(players, pool);
         run();
@@ -13210,6 +13230,8 @@ This is the complete serialized save diff. Continue and reload the page?`
         if (next.ok && next.players) {
           players = draftableOverlayPlayers(next.players);
           index = buildIndex(players);
+          targets.personalStatus = next.personalStatus;
+          ranks = remainingRanks(players, latestPool);
           targets.ready = next.targetsReady;
           targets.error = next.targetsError;
           await refreshPool();
@@ -13384,7 +13406,7 @@ This is the complete serialized save diff. Continue and reload the page?`
             if (!privateResponse.ok) throw new Error("Private targets unavailable");
             const payload = await privateResponse.json();
             if (!Array.isArray(payload.players)) throw new Error("Invalid target feed");
-            return { ok: true, players: payload.players, targetsReady: payload.targets_ready === true };
+            return { ok: true, players: payload.players, targetsReady: payload.targets_ready === true, personalStatus: payload.personal_value_status };
           } catch {
             targetsError = true;
           }
