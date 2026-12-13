@@ -10,16 +10,16 @@
     "manual_overrides.json": "338abd732bacbf7c75239564481092432b964a15e13c5fecb39a1936e35ec7ff",
     "projections.json": "1e6a2f2fa377b0ba9e001092a68706c99f01048e0bbd8478a2fc20d70740d206",
     "projections_next.json": "29293ed05888596c6528211b22e258d2caeb8bf657a84ca1754651d679094c07",
-    "prospect_movement.json": "85e42ef3b300960aa9797da96cb9098370cb24ad9f5ddf34142399eb2aaae0c5",
-    "prospects.json": "312f41b0fd5646516dfc772679b3ea0da00f87e1bb872a65174d6d67e135e913",
+    "prospect_movement.json": "f601f4ea43fccdfaefa45fa51f99fc6ec41da996140fadf1f160b5191c543b51",
+    "prospects.json": "ac0109a3541ac6ddb213247a365ce124d9605a359a9fca72b20bb0a6efed3e87",
     "README.md": "13d64f5b6df067c851e8fafe4c60773ad06f04c81b4f76c821a9dcc4df6188f5",
     "skills.json": "c6aa1f9a641b02ddf4c7eef09be8a3fea8cda8cae64aa9afee9cde9b605716e7"
   },
   "generated_at": "2026-11-13 20:01:32.918965+00:00",
   "client": {
-    "source_head": "2bba99f7daf2b9abafeb9d54c67c53f86912134d",
+    "source_head": "3a20578d214d4db6e5a145ecd62950bb10fc13df",
     "working_tree_changes": false,
     "sha256": "3cbf249359adfc774b28610c262617b1efdc9665660dfe37bb08b5b13875251f"
   },
-  "published_at": "2026-12-12T17:02:44.140451+00:00"
+  "published_at": "2026-12-13T07:34:53.922066+00:00"
 }
