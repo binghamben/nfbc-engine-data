@@ -1,4 +1,4 @@
-// NFBC_SOURCE_COMMIT 2bba99f7daf2b9abafeb9d54c67c53f86912134d
+// NFBC_SOURCE_COMMIT e4dd720e9ec28818702dee45a193add227affe24
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -12815,12 +12815,32 @@ This is the complete serialized save diff. Continue and reload the page?`
     }
   }
   __name(annotateNextPick, "annotateNextPick");
-  function sendFetch(mode) {
-    return new Promise((resolve) => {
-      chrome.runtime.sendMessage({ type: DRAFT_OVERLAY_FETCH, mode }, (resp) => {
-        resolve(chrome.runtime.lastError ? { ok: false, error: chrome.runtime.lastError.message } : resp);
-      });
-    });
+  async function sendFetch(mode) {
+    let delay = 1e3;
+    let banner2;
+    for (; ; ) {
+      try {
+        const result = await new Promise((resolve, reject) => {
+          chrome.runtime.sendMessage({ type: DRAFT_OVERLAY_FETCH, mode }, (resp) => {
+            const error = chrome.runtime.lastError;
+            if (error) reject(new Error(error.message));
+            else resolve(resp ?? { ok: false, error: "no data" });
+          });
+        });
+        banner2?.remove();
+        return result;
+      } catch (err) {
+        const message = String(err);
+        if (!/receiving end does not exist|message (port|channel) closed|could not establish connection/i.test(message)) {
+          banner2?.remove();
+          return { ok: false, error: /context invalidated/i.test(message) ? "Extension updated. Refresh this NFC tab when safe." : message };
+        }
+        if (!banner2) banner2 = showBanner("Rank overlay reconnecting\uFFFD");
+        banner2.textContent = delay >= 3e4 ? "Still reconnecting. If this persists, reload NFBC Lineup Optimizer and refresh this tab when safe." : "Rank overlay reconnecting\uFFFD";
+        await new Promise((resolve) => window.setTimeout(resolve, delay));
+        delay = Math.min(delay * 2, 3e4);
+      }
+    }
   }
   __name(sendFetch, "sendFetch");
   async function getSettings2() {
@@ -12834,6 +12854,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     el.className = "nfbc-ov-banner";
     el.textContent = text2;
     document.body.appendChild(el);
+    return el;
   }
   __name(showBanner, "showBanner");
   function detectOverlayMode(text2, configured) {
