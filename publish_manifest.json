@@ -4,7 +4,7 @@
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bookmarklet-loader.txt": "ae592c75281825d3ce6cfc4ed2a8d88a3aeca467749b626c7cf24d38060792bf",
     "bookmarklet.js": "cea3092df0e13a8c171fb048cc58779a9cb51cbf8371f579ebae74592dd19ea2",
-    "draft_overlay.json": "c0f0b46b634e2fbc512f382886514d0a374936723d7cd4eb8fd819eb61b3fb4d",
+    "draft_overlay.json": "854e12579dc9f3d16a48c4dc7a4ecbc6a1fca29bfef448478d37d591380a64c0",
     "faab.json": "01f03dca21f702986d265868af1033e19967cc72bc8bce89b9ff1cba15e774ac",
     "l30.json": "05618a4962fda9056c0c4a05549ca0ff645e6f1e576217d1cf8a1023def99b62",
     "manual_overrides.json": "338abd732bacbf7c75239564481092432b964a15e13c5fecb39a1936e35ec7ff",
@@ -21,5 +21,5 @@
     "working_tree_changes": false,
     "sha256": "cea3092df0e13a8c171fb048cc58779a9cb51cbf8371f579ebae74592dd19ea2"
   },
-  "published_at": "2026-12-25T07:35:08.179981+00:00"
+  "published_at": "2026-12-25T07:53:38.261039+00:00"
 }
