@@ -1,8 +1,8 @@
 {
   "movement_schema_version": 1,
-  "generated": "2026-12-28T07:34:33Z",
-  "current_snapshot": "2026-12-28",
-  "comparison_snapshot": "2026-12-27",
+  "generated": "2026-12-29T07:32:45Z",
+  "current_snapshot": "2026-12-29",
+  "comparison_snapshot": "2026-12-28",
   "ranking_field": "expected_sgp",
   "current_model_version": "v7",
   "current_schema_version": 3,
