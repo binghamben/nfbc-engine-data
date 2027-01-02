@@ -1,4 +1,4 @@
-// NFBC_SOURCE_COMMIT e4dd720e9ec28818702dee45a193add227affe24
+// NFBC_SOURCE_COMMIT bcc21ab023f212cf98e14a3260e5b453aee66076
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -12396,6 +12396,7 @@ This is the complete serialized save diff. Continue and reload the page?`
   var DRAFT_OVERLAY_FETCH = "nfbc.draftOverlayFetch";
   var DRAFT_OVERLAY_SETTINGS_KEY = "nfbcDraftOverlaySettings";
   var POOL_REFRESH_MS = 5e3;
+  var POOL_STALE_MS = 15e3;
   var LOW_CONFIDENCE_NOTE = "LOW CONFIDENCE: engine fallback line, not a modeled projection (no or almost no 2026 starts). The rank and value are a rough guess.";
   function lowConfidenceNote(p) {
     return p.lc === 1 ? LOW_CONFIDENCE_NOTE : null;
@@ -12471,6 +12472,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const available = pool ? (p) => isAvailable(p, byName) : null;
     const sorted = players.filter((p) => boardRank(p) != null).sort((a, b) => boardRank(a) - boardRank(b));
     const ranks = /* @__PURE__ */ new Map();
+    if (available) ranks.set("relative", 1);
     for (const p of players) {
       if (!available || available(p)) ranks.set(`avail:${rowKey(p)}`, 1);
     }
@@ -12488,7 +12490,51 @@ This is the complete serialized save diff. Continue and reload the page?`
     return ranks;
   }
   __name(remainingRanks, "remainingRanks");
+  function poolIsStale(verifiedAt, now) {
+    return verifiedAt != null && now - verifiedAt > POOL_STALE_MS;
+  }
+  __name(poolIsStale, "poolIsStale");
+  function staleRanks(players, ranks) {
+    const out = /* @__PURE__ */ new Map();
+    for (const p of players) {
+      const key = rowKey(p);
+      if (ranks.has(`avail:${key}`)) out.set(`avail:${key}`, 1);
+      const board = boardRank(p);
+      if (ranks.has(key) && board != null) out.set(key, board);
+    }
+    return out;
+  }
+  __name(staleRanks, "staleRanks");
+  function poolStatus(verifiedAt, stale) {
+    if (verifiedAt == null) {
+      return { text: "no pool yet", title: "NFBC's player pool has not answered yet. Ranks are fixed board ranks and drafted players are not removed." };
+    }
+    const time = new Date(verifiedAt).toLocaleTimeString([], { hour12: false });
+    const about = "This is how current availability is, not when the last pick was made or how old the projections are.";
+    return stale ? { text: `STALE ${time}`, title: `NFBC's player pool last answered at ${time}. Ranks are fixed board ranks; players drafted since then may still show. ${about}` } : { text: `pool ${time}`, title: `NFBC's player pool last answered at ${time}. ${about}` };
+  }
+  __name(poolStatus, "poolStatus");
   var UPSIDE_MIN_GAP = 15;
+  function rankLabel(rank, relative) {
+    return `${relative ? "Avail" : "Board"} #${rank ?? "\u2014"}`;
+  }
+  __name(rankLabel, "rankLabel");
+  function describeRank(el, rank, relative) {
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", `${relative ? "rank among available players" : "board rank"}: ${rank ?? "unavailable"}`);
+  }
+  __name(describeRank, "describeRank");
+  function adpSource(p) {
+    if (p.adps === "50") return { short: "50s", long: "12-team 50s" };
+    if (p.adps === "DC") return { short: "DC", long: "15-team DC" };
+    if (p.adps === "DC shadow") return { short: "DC fallback", long: "15-team DC fallback (shadow)" };
+    return { short: "ADP?", long: "Unknown-source" };
+  }
+  __name(adpSource, "adpSource");
+  function adpText(p) {
+    return `${adpSource(p).short} ${p.adp.toFixed(1)}`;
+  }
+  __name(adpText, "adpText");
   function rankColor(rank) {
     if (rank == null) return "#8a8f98";
     if (rank <= 12) return "#0b7a3b";
@@ -12532,10 +12578,15 @@ This is the complete serialized save diff. Continue and reload the page?`
     .nfbc-ov-pos{display:inline-block;box-sizing:border-box;margin-left:5px;font:700 11px/1.25 system-ui,sans-serif;color:#713f12;background:#fef3c7;border:1px solid #d6a24b;border-radius:4px;padding:2px 5px;white-space:nowrap;vertical-align:middle}
     .selected-player-pannel.nfbc-board-visible{height:auto !important;min-height:0 !important;overflow:visible !important}
     #nfbc-best{position:relative;box-sizing:border-box;width:100%;padding:5px 8px 6px;display:flex;flex-direction:column;gap:4px;font:600 11px/1.2 system-ui,sans-serif;background:#fff;border-top:1px solid #e5e7eb}
+    .selected-player-pannel.nfbc-selected-visible{height:auto !important;min-height:0 !important;overflow:visible !important}
+    #nfbc-selected{clear:both;box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:3px 8px;font:600 11px/1.3 system-ui,sans-serif;color:#1f2937;background:#f5f8fc;border-top:1px solid #d5d9e0;font-variant-numeric:tabular-nums}
+    #nfbc-selected .src{color:#52667f;font-size:9px;font-weight:800;letter-spacing:.04em}
+    #nfbc-selected .warn{color:#92400e;background:#fef3c7;border:1px dashed #92400e;border-radius:3px;padding:0 4px}
     #nfbc-best .nfbc-row{display:flex;align-items:center;gap:5px;min-width:0;flex-shrink:0}
     #nfbc-best .nfbc-rail{display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap;padding-bottom:2px;overscroll-behavior-x:contain}
     #nfbc-best .nfbc-rail:focus-visible{outline:2px solid #1a6fb3;outline-offset:-2px}
     #nfbc-best .lbl{flex:0 0 74px;color:#4b5563;background:#fff;font-size:10px;font-weight:750;letter-spacing:.035em;text-transform:uppercase}
+    #nfbc-best .lbl small.pool-age[data-stale="true"]{color:#92400e;background:#fef3c7;font-weight:800}
     #nfbc-best .target-status{color:#64748b;font-size:10px}
     #nfbc-best .target-connect{color:#1d4ed8;border:0;background:none;cursor:pointer;font:inherit;padding:0}
     #nfbc-best .lbl small{display:block;margin-top:2px;color:#7b8798;font-size:8px;font-weight:650;line-height:1.1;letter-spacing:0;text-transform:none;white-space:normal}
@@ -12573,7 +12624,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     return { fg: "#991b1b", bg: "#fee2e2" };
   }
   __name(vorTone, "vorTone");
-  function badge2(p, rank, showRank = true, upRank = null, compact = false, includeAdp = true, modelLabel = false) {
+  function badge2(p, rank, showRank = true, upRank = null, compact = false, includeAdp = true, modelLabel = false, relative = false) {
     const el = document.createElement("span");
     el.className = showRank && !compact ? "nfbc-ov nfbc-ov-a" : "nfbc-ov";
     const aligned = showRank && !compact;
@@ -12593,7 +12644,8 @@ This is the complete serialized save diff. Continue and reload the page?`
     if (showRank) {
       const rk = document.createElement("b");
       rk.style.background = rankColor(rank);
-      rk.textContent = rank != null ? `R#${rank}` : p.fv != null ? `FV${p.fv}` : "R\u2014";
+      rk.textContent = rank == null && p.fv != null ? `FV${p.fv}` : rankLabel(rank, relative);
+      if (rank != null || p.fv == null) describeRank(rk, rank, relative);
       if (rank == null && p.fv != null) rk.style.background = "#7c6f9b";
       el.appendChild(rk);
     }
@@ -12627,8 +12679,8 @@ This is the complete serialized save diff. Continue and reload the page?`
       const adp = document.createElement("i");
       adp.className = "nfbc-c-adp";
       adp.dataset.confidence = adpConfidence(p.adpn);
-      adp.textContent = `ADP ${p.adp.toFixed(1)}`;
-      const source = p.adps === "50" ? "12-team 50s ADP" : p.adps === "DC shadow" ? "15-team DC shadow ADP" : "15-team DC ADP";
+      adp.textContent = p.adps === "DC" || p.adps === "50" ? `${adpSource(p).short} ADP ${p.adp.toFixed(1)}` : adpText(p);
+      const source = `${adpSource(p).long} ADP`;
       const shadowNote = p.adps === "DC shadow" ? ` \xB7 50s sample ${p.adp50n ?? 0}/3` : "";
       adp.title = `${source} \xB7 ${p.adpn ?? 0} usable draft${p.adpn === 1 ? "" : "s"}${shadowNote} \xB7 ${adpConfidence(p.adpn)} confidence`;
       el.appendChild(adp);
@@ -12638,9 +12690,9 @@ This is the complete serialized save diff. Continue and reload the page?`
       up.textContent = `Up ${upRank}`;
       up.title = `Upside rank among remaining players (playing-time scenarios): ${upRank}`;
       el.appendChild(up);
-    } else if (aligned) hole("em");
+    }
     const lines = [
-      `Rank among remaining: ${rank ?? "\u2014"} \xB7 ${rankDetails(p)}`,
+      `${relative ? "Rank among available players" : "Board rank"}: ${rank ?? "\u2014"} \xB7 ${rankDetails(p)}`,
       `SGP ${p.sgp ?? "\u2014"} \xB7 VOR ${p.vor ?? "\u2014"} \xB7 $${p.d ?? "\u2014"} \xB7 Tier ${p.tier ?? "\u2014"}`,
       `2027 pos: ${p.pos || "\u2014"}`
     ];
@@ -12653,8 +12705,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       );
     }
     if (p.adp != null) {
-      const source = p.adps === "50" ? "12-team 50s" : p.adps === "DC shadow" ? "15-team DC shadow" : "15-team DC";
-      lines.push(`${source} ADP ${p.adp.toFixed(1)} across ${p.adpn ?? "?"} usable drafts${p.adps === "DC shadow" ? ` (50s sample ${p.adp50n ?? 0}/3)` : ""}`);
+      lines.push(`${adpSource(p).long} ADP ${p.adp.toFixed(1)} across ${p.adpn ?? "?"} usable drafts${p.adps === "DC shadow" ? ` (50s sample ${p.adp50n ?? 0}/3)` : ""}`);
     }
     if (lowNote) lines.unshift(lowNote);
     if (p.pti) {
@@ -12685,7 +12736,8 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, posEl?.textContent ?? "");
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
+    const relative = ranks.has("relative");
+    const stamp = `${name}|${team}|${shownPos}|${relative}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (row.dataset.nfbcOv === stamp) return;
     row.dataset.nfbcOv = stamp;
     row.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
@@ -12693,7 +12745,7 @@ This is the complete serialized save diff. Continue and reload the page?`
     const cell = nameEl.closest("td");
     if (cell) {
       cell.classList.add("nfbc-ov-cell");
-      cell.appendChild(badge2(player, rank, true, up, false, true, true));
+      cell.appendChild(badge2(player, rank, true, up, false, true, true, relative));
     }
     if (posEl && player.pos && normPos(player.pos) !== normPos(shownPos)) {
       const tag = document.createElement("span");
@@ -12715,7 +12767,8 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, shownPos.replace(/\//g, " "));
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
+    const relative = ranks.has("relative");
+    const stamp = `${name}|${team}|${shownPos}|${relative}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (item.dataset.nfbcOv === stamp) return;
     item.dataset.nfbcOv = stamp;
     item.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
@@ -12726,7 +12779,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       tag.textContent = `2027: ${player.pos.replace(/,/g, "/")}`;
       info.appendChild(tag);
     }
-    const b = badge2(player, rank, true, up, true, true, true);
+    const b = badge2(player, rank, true, up, true, false, player.ar != null, relative);
     b.classList.add("nfbc-ov-q");
     info.appendChild(b);
   }
@@ -12788,6 +12841,101 @@ This is the complete serialized save diff. Continue and reload the page?`
     }
   }
   __name(annotateRosterRow, "annotateRosterRow");
+  var TEAM_CODES = new Set("ARI AZ ATL BAL BOS CHC CHW CWS CIN CLE COL DET HOU KC KCR LAA LAD MIA MIL MIN NYM NYY OAK ATH PHI PIT SD SDP SF SFG SEA STL TB TBR TEX TOR WAS WSH WSN FA".split(" "));
+  var POSITION_CODES = /* @__PURE__ */ new Set(["P", "SP", "RP", "C", "1B", "2B", "3B", "SS", "OF", "LF", "CF", "RF", "DH", "UT", "CI", "MI"]);
+  var HEADER_TEXT = /^([^,]{3,60}?)\s*,\s*([A-Z0-9/ ]{1,20}?)\s*,\s*([A-Z0-9/ ]{1,20}?)$/;
+  function selectedHeader(container) {
+    const heading = container.querySelector(".player-data > h2");
+    const nameEl = (heading ?? container).querySelector("[format]");
+    const name = nameEl?.textContent?.trim() ?? "";
+    if (nameEl && name) {
+      const beside = Array.from(nameEl.parentElement?.childNodes ?? []).filter((n2) => n2 !== nameEl);
+      return { name, details: beside.flatMap((n2) => (n2.textContent ?? "").split(/[,|\u00b7]/)) };
+    }
+    if (heading) {
+      const own = Array.from(heading.childNodes).filter((n2) => n2.nodeType === Node.TEXT_NODE).map((n2) => n2.textContent ?? "").join("");
+      const [first, ...details] = (own.split(",")[0].trim() ? own : heading.textContent ?? "").split(",").map((s) => s.trim());
+      return first && details.some((d) => TEAM_CODES.has(d)) ? { name: first, details } : null;
+    }
+    for (const el of Array.from(container.querySelectorAll("h1,h2,h3,h4,h5,div,span,p"))) {
+      const m = (el.textContent ?? "").trim().match(HEADER_TEXT);
+      if (m && (TEAM_CODES.has(m[2]) || TEAM_CODES.has(m[3]))) return { name: m[1], details: [m[2], m[3]] };
+    }
+    return null;
+  }
+  __name(selectedHeader, "selectedHeader");
+  function selectedPlayer(container, index, pool) {
+    const header = selectedHeader(container);
+    if (!header) return null;
+    const teams = /* @__PURE__ */ new Set();
+    const positions = [];
+    for (const detail of header.details.map((d) => d.trim()).filter(Boolean)) {
+      const tokens = detail.split(/[\s/]+/).filter(Boolean);
+      if (TEAM_CODES.has(detail)) teams.add(detail);
+      else if (tokens.every((t) => POSITION_CODES.has(t))) positions.push(...tokens);
+    }
+    const sides = new Set(positions.map((t) => ["P", "SP", "RP"].includes(t) ? "P" : "H"));
+    if (teams.size > 1 || sides.size > 1) return null;
+    let entries = (pool ?? []).filter((e) => e.key === nameKey(header.name));
+    let team = [...teams][0] ?? "";
+    if (entries.length) {
+      if (team) entries = entries.filter((e) => poolTeam(e.team) === poolTeam(team));
+      else if (new Set(entries.map((e) => poolTeam(e.team))).size === 1) team = entries[0].team ?? "";
+      else return null;
+      if (sides.size) entries = entries.filter((e) => e.pitcher == null || e.pitcher === sides.has("P"));
+      if (!entries.length) return null;
+    }
+    let pos = positions.join(" ");
+    const only = entries.length === 1 ? entries[0].pitcher : null;
+    if (!pos && only != null) pos = only ? "P" : "UT";
+    if (!team && !pos) return null;
+    return pickPlayer(index, header.name, team, pos);
+  }
+  __name(selectedPlayer, "selectedPlayer");
+  function selectedLine(p) {
+    const pitcher = p.s === "P";
+    const parts = [{ text: "2027 MODEL", cls: "src" }];
+    const role = p.pos ? `${pitcher ? "Role" : "Elig"} ${p.pos.replace(/,/g, "/")}` : `${pitcher ? "Role" : "Elig"} \u2014`;
+    if (p.ph === 1 || p.vor == null && p.sgp == null) {
+      parts.push({ text: role }, { text: p.ph === 1 ? "Placeholder: no modeled projection" : "No modeled projection", warn: true });
+      return parts;
+    }
+    const has = /* @__PURE__ */ __name((v) => typeof v === "number" && Number.isFinite(v) && v >= 0, "has");
+    const work = pitcher ? has(p.ip) ? `Proj IP ${p.ip.toFixed(1)}` : "Proj IP not in feed" : has(p.pa) ? `Proj PA ${Math.round(p.pa)}${p.mpa === 1 ? " (My PA)" : ""}` : has(p.ab) ? `Proj AB ${Math.round(p.ab)}` : "Proj PA not in feed";
+    parts.push({ text: work }, { text: role }, { text: `VOR ${p.vor != null ? p.vor.toFixed(1) : "\u2014"}` });
+    if (p.lc === 1) parts.push({ text: "LOW CONFIDENCE fallback line", warn: true });
+    return parts;
+  }
+  __name(selectedLine, "selectedLine");
+  function renderSelected(index, pool) {
+    const panel = document.querySelector(".selected-player-pannel");
+    if (!panel) return;
+    const container = panel.querySelector(".player-container:not(.ng-hide)");
+    const player = container ? selectedPlayer(container, index, pool) : null;
+    let line = panel.querySelector("#nfbc-selected");
+    panel.classList.toggle("nfbc-selected-visible", Boolean(player));
+    if (!player) {
+      line?.remove();
+      return;
+    }
+    const parts = selectedLine(player);
+    const stamp = `${rowKey(player)}|${parts.map((x) => x.text).join("|")}`;
+    if (line?.dataset.stamp === stamp) return;
+    if (!line) {
+      line = document.createElement("div");
+      line.id = "nfbc-selected";
+      panel.appendChild(line);
+    }
+    line.dataset.stamp = stamp;
+    line.title = [player.n, rankDetails(player), lowConfidenceNote(player)].filter(Boolean).join(" \xB7 ");
+    line.replaceChildren(...parts.map((x) => {
+      const el = document.createElement("span");
+      el.textContent = x.text;
+      el.className = x.warn ? "warn" : x.cls ?? "";
+      return el;
+    }));
+  }
+  __name(renderSelected, "renderSelected");
   function annotateNextPick(box, index, ranks) {
     const nameEl = box.querySelector("[format]");
     const name = nameEl?.textContent?.trim() ?? "";
@@ -12799,12 +12947,13 @@ This is the complete serialized save diff. Continue and reload the page?`
     const player = pickPlayer(index, name, team, shownPos.replace(/\//g, " "));
     const rank = player ? ranks.get(rowKey(player)) ?? null : null;
     const up = player ? ranks.get(`up:${rowKey(player)}`) ?? null : null;
-    const stamp = `${name}|${team}|${shownPos}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
+    const relative = ranks.has("relative");
+    const stamp = `${name}|${team}|${shownPos}|${relative}|${rank}|${up}|${player ? rankDetails(player) : ""}`;
     if (box.dataset.nfbcOv === stamp) return;
     box.dataset.nfbcOv = stamp;
     box.querySelectorAll(".nfbc-ov, .nfbc-ov-pos").forEach((e) => e.remove());
     if (!player) return;
-    const b = badge2(player, rank, true, up, true);
+    const b = badge2(player, rank, true, up, true, false, player.ar != null, relative);
     b.classList.add("nfbc-ov-inline");
     box.appendChild(b);
     if (player.pos && normPos(player.pos) !== normPos(shownPos)) {
@@ -12998,19 +13147,22 @@ This is the complete serialized save diff. Continue and reload the page?`
     const queued = queuedPlayerNames();
     const expanded = strip.dataset.expanded === "true";
     const personal = players.some((p) => p.ar != null);
+    const relative = ranks.has("relative");
     const stamp = [
       targets.personalStatus,
       personal,
+      relative,
       ...[...best, ...byAdp, ...myTargets].map((p) => `${rowKey(p)}:${ranks.get(rowKey(p))}:${p.adp}:${p.adpn}:${p.adps}:${p.vor}:${rankDetails(p)}`),
       `open:${openSlots.sort().join("/")}`,
       `queue:${[...queued].sort().join("/")}`,
       `expanded:${expanded}`,
+      `pool:${targets.poolAt}:${targets.poolStale}`,
       `targets:${targets.ready}:${targets.error}:${targets.poolReady}`
     ].join(",");
     if (strip.dataset.stamp === stamp) return;
     strip.dataset.stamp = stamp;
     strip.textContent = "";
-    strip.title = [targets.personalStatus, personal ? "Personal order" : "MODEL", "rank among remaining players \xB7 engine VOR \xB7 ADP"].filter(Boolean).join(" \xB7 ");
+    strip.title = [targets.personalStatus, personal ? "Personal order" : "MODEL", relative ? "rank among available players \xB7 engine VOR \xB7 ADP" : "board rank \xB7 engine VOR \xB7 ADP"].filter(Boolean).join(" \xB7 ");
     const addRow = /* @__PURE__ */ __name((label, subtitle, list, chip) => {
       const row = document.createElement("div");
       row.className = "nfbc-row";
@@ -13020,6 +13172,15 @@ This is the complete serialized save diff. Continue and reload the page?`
       const sub = document.createElement("small");
       sub.textContent = subtitle;
       l.appendChild(sub);
+      if (targets.poolAt !== void 0 && !strip.querySelector(".pool-age")) {
+        const status = poolStatus(targets.poolAt, targets.poolStale === true);
+        const age = document.createElement("small");
+        age.className = "pool-age";
+        age.dataset.stale = String(targets.poolStale === true);
+        age.textContent = status.text;
+        age.title = status.title;
+        l.appendChild(age);
+      }
       row.appendChild(l);
       const rail = document.createElement("div");
       rail.className = "nfbc-rail";
@@ -13102,6 +13263,7 @@ This is the complete serialized save diff. Continue and reload the page?`
       const r = ranks.get(rowKey(p));
       rk.style.background = rankColor(r);
       rk.textContent = `#${r}`;
+      describeRank(rk, r, relative);
       c.append(rk, nameSpan(p), posSpan(p));
       if (p.vor != null) {
         const v = document.createElement("i");
@@ -13114,8 +13276,8 @@ This is the complete serialized save diff. Continue and reload the page?`
       if (p.adp != null) {
         const market = document.createElement("span");
         market.className = "market";
-        market.textContent = p.adps === "DC shadow" ? `DC* ${p.adp.toFixed(1)}` : `A ${p.adp.toFixed(1)}`;
-        market.title = p.adps === "DC shadow" ? `15-team DC shadow ADP; true 50s sample ${p.adp50n ?? 0}/3` : `${p.adps === "50" ? "12-team 50s" : "15-team DC"} ADP from ${p.adpn ?? 0} usable player observations`;
+        market.textContent = adpText(p);
+        market.title = p.adps === "DC shadow" ? `15-team DC shadow ADP; true 50s sample ${p.adp50n ?? 0}/3` : `${adpSource(p).long} ADP from ${p.adpn ?? 0} usable player observations`;
         c.appendChild(market);
       }
     });
@@ -13124,9 +13286,9 @@ This is the complete serialized save diff. Continue and reload the page?`
       const a = document.createElement("i");
       a.style.color = "#1e3a8a";
       a.style.background = "#e0e9ff";
-      a.textContent = p.adp.toFixed(1);
+      a.textContent = adpText(p);
+      a.title = `${adpSource(p).long} ADP`;
       if (p.adps === "DC shadow") {
-        a.textContent = `DC* ${a.textContent}`;
         a.title = `DC shadow because this player's usable 50s sample is ${p.adp50n ?? 0}/3`;
       }
       c.append(a, nameSpan(p), posSpan(p));
@@ -13134,8 +13296,9 @@ This is the complete serialized save diff. Continue and reload the page?`
       if (remaining != null) {
         const modelRank = document.createElement("span");
         modelRank.className = "model-rank";
-        modelRank.textContent = `R#${remaining}`;
-        modelRank.title = `Rank among players still available \xB7 ${rankDetails(p)}`;
+        modelRank.textContent = rankLabel(remaining, relative);
+        describeRank(modelRank, remaining, relative);
+        modelRank.title = `${relative ? "Rank among available players" : "Board rank"} \xB7 ${rankDetails(p)}`;
         c.appendChild(modelRank);
       }
       if (p.vor != null) {
@@ -13151,8 +13314,8 @@ This is the complete serialized save diff. Continue and reload the page?`
     addRow("My Targets", "ADP order", myTargets, (p, c) => {
       const a = document.createElement("span");
       a.className = "market";
-      a.textContent = p.adp != null && Number.isFinite(p.adp) && p.adp > 0 ? `${p.adps === "DC shadow" ? "DC* " : ""}${p.adp.toFixed(1)}` : "ADP \u2014";
-      a.title = p.adps === "DC shadow" ? `DC shadow; true 50s sample ${p.adp50n ?? 0}/3` : `${p.adps === "50" ? "50s" : "DC"} ADP`;
+      a.textContent = p.adp != null && Number.isFinite(p.adp) && p.adp > 0 ? adpText(p) : "ADP \u2014";
+      a.title = p.adps === "DC shadow" ? `DC shadow; true 50s sample ${p.adp50n ?? 0}/3` : p.adp != null && Number.isFinite(p.adp) && p.adp > 0 ? `${adpSource(p).long} ADP` : "ADP unavailable";
       c.append(a, nameSpan(p), posSpan(p));
     });
     if (!myTargets.length) {
@@ -13183,6 +13346,8 @@ This is the complete serialized save diff. Continue and reload the page?`
       const resp = await fetch(`/api/public/players/dp/${draftId}`, { credentials: "include" });
       if (!resp.ok) return null;
       const rows = await resp.json();
+      if (!Array.isArray(rows) || !rows.length) return null;
+      if (!rows.some((r) => r?.f || r?.l)) return null;
       return rows.map((r) => {
         const elig = r.elig ?? [];
         const pitcher = !elig.length ? null : elig.every((e) => e === "P") ? true : elig.includes("P") ? null : false;
@@ -13222,26 +13387,58 @@ This is the complete serialized save diff. Continue and reload the page?`
     }
     let players = draftableOverlayPlayers(resp.players);
     let index = buildIndex(players);
-    const targets = { personalStatus: resp.personalStatus, ready: resp.targetsReady, error: resp.targetsError, poolReady: false };
+    const targets = { personalStatus: resp.personalStatus, ready: resp.targetsReady, error: resp.targetsError, poolReady: false, poolAt: null, poolStale: false };
     let latestPool = null;
     let ranks = remainingRanks(players, latestPool);
+    const rank = /* @__PURE__ */ __name(() => {
+      const counted = remainingRanks(players, latestPool);
+      targets.poolStale = poolIsStale(targets.poolAt ?? null, Date.now());
+      ranks = targets.poolStale ? staleRanks(players, counted) : counted;
+    }, "rank");
     const run = /* @__PURE__ */ __name(() => {
       enableAvailablePlayerScrolling();
       renderBestAvailable(players, ranks, targets);
+      renderSelected(index, latestPool);
+      watchSelected();
       document.querySelectorAll("tr.select-player").forEach((row) => annotateRow(row, index, ranks));
       document.querySelectorAll('[ng-repeat="pid in queue.draftQueue"]').forEach((item) => annotateQueueItem(item, index, ranks));
       document.querySelectorAll('[ng-repeat="player in dr.thisRoster"]').forEach((row) => annotateRosterRow(row, index));
       document.querySelectorAll(".queue-pannel .next-auto").forEach((box) => annotateNextPick(box, index, ranks));
     }, "run");
+    let watched = null;
+    let boardShown = true;
+    const watchSelected = /* @__PURE__ */ __name(() => {
+      const panel = document.querySelector(".selected-player-pannel");
+      if (!panel || panel === watched) return;
+      watched = panel;
+      new MutationObserver(() => {
+        renderSelected(index, latestPool);
+        const shown = !panel.querySelector(".player-container:not(.ng-hide)");
+        if (shown !== boardShown) {
+          boardShown = shown;
+          renderBestAvailable(players, ranks, targets);
+        }
+      }).observe(panel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+    }, "watchSelected");
+    let expiry;
     const refreshPool = /* @__PURE__ */ __name(async () => {
+      const startedAt = Date.now();
       const pool = await fetchPool();
-      if (pool) {
+      if (pool && startedAt >= (targets.poolAt ?? 0)) {
         latestPool = pool;
         targets.poolReady = true;
-        ranks = remainingRanks(players, pool);
+        targets.poolAt = startedAt;
+        window.clearTimeout(expiry);
+        expiry = window.setTimeout(expirePool, Math.max(0, startedAt + POOL_STALE_MS + 1 - Date.now()));
+        rank();
         run();
       }
     }, "refreshPool");
+    const expirePool = /* @__PURE__ */ __name(() => {
+      if (poolIsStale(targets.poolAt ?? null, Date.now()) === targets.poolStale) return;
+      rank();
+      run();
+    }, "expirePool");
     let feedLoading = false;
     const refreshFeed = /* @__PURE__ */ __name(async () => {
       if (feedLoading) return;
@@ -13252,7 +13449,7 @@ This is the complete serialized save diff. Continue and reload the page?`
           players = draftableOverlayPlayers(next.players);
           index = buildIndex(players);
           targets.personalStatus = next.personalStatus;
-          ranks = remainingRanks(players, latestPool);
+          rank();
           targets.ready = next.targetsReady;
           targets.error = next.targetsError;
           await refreshPool();
@@ -13315,7 +13512,10 @@ This is the complete serialized save diff. Continue and reload the page?`
     }).observe(document.body, { childList: true, subtree: true });
     await refreshPool();
     run();
-    window.setInterval(() => void refreshPool(), POOL_REFRESH_MS);
+    window.setInterval(() => {
+      expirePool();
+      void refreshPool();
+    }, POOL_REFRESH_MS);
     window.setInterval(() => {
       if (settings.token) void refreshFeed();
     }, 3e4);

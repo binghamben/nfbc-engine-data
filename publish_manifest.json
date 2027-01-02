@@ -3,23 +3,23 @@
     ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "bookmarklet-loader.txt": "ae592c75281825d3ce6cfc4ed2a8d88a3aeca467749b626c7cf24d38060792bf",
-    "bookmarklet.js": "cea3092df0e13a8c171fb048cc58779a9cb51cbf8371f579ebae74592dd19ea2",
+    "bookmarklet.js": "456e14afb05b75e3cfc9502a75f3772baf308672b7456841a45db56a62af5f38",
     "draft_overlay.json": "d5987b6467e7db94810295869a10d8f30dda0942728702bfb450b5c9b8ced0fd",
     "faab.json": "01f03dca21f702986d265868af1033e19967cc72bc8bce89b9ff1cba15e774ac",
     "l30.json": "05618a4962fda9056c0c4a05549ca0ff645e6f1e576217d1cf8a1023def99b62",
     "manual_overrides.json": "338abd732bacbf7c75239564481092432b964a15e13c5fecb39a1936e35ec7ff",
     "projections.json": "1e6a2f2fa377b0ba9e001092a68706c99f01048e0bbd8478a2fc20d70740d206",
     "projections_next.json": "29293ed05888596c6528211b22e258d2caeb8bf657a84ca1754651d679094c07",
-    "prospect_movement.json": "102352de72377674ef93acfc5ed5283c0f1781aad239b54769d1df4e6b44f736",
-    "prospects.json": "0e7bee3b3b1e8f5a10c0fb4e381ff5786ba1598bb98ab5bd03be6c90bb33df17",
+    "prospect_movement.json": "0287d0d2398492b58cd2faf17366ad63d5f77a4e1a32d5aee4cc81f3eb83b647",
+    "prospects.json": "3538bfd4bad13b8d6cbb5875c2b2d12ce4f2824b2b945f300d93a91e0446ef1f",
     "README.md": "13d64f5b6df067c851e8fafe4c60773ad06f04c81b4f76c821a9dcc4df6188f5",
     "skills.json": "c6aa1f9a641b02ddf4c7eef09be8a3fea8cda8cae64aa9afee9cde9b605716e7"
   },
   "generated_at": "2026-11-13 20:01:32.918965+00:00",
   "client": {
-    "source_head": "8f1a6f80da43a6a44fff803bbecce3584d94136c",
+    "source_head": "bcc21ab023f212cf98e14a3260e5b453aee66076",
     "working_tree_changes": false,
-    "sha256": "cea3092df0e13a8c171fb048cc58779a9cb51cbf8371f579ebae74592dd19ea2"
+    "sha256": "456e14afb05b75e3cfc9502a75f3772baf308672b7456841a45db56a62af5f38"
   },
-  "published_at": "2027-01-02T07:23:39.251561+00:00"
+  "published_at": "2027-01-02T07:26:09.871222+00:00"
 }
